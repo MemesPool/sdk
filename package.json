@@ -1,0 +1,46 @@
+{
+  "name": "@memespool/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typed TypeScript library for Memes Pool on Elysium: chain config, addresses, ABIs, pool keys, fee grid, tick and liquidity math, PositionManager encoders and pool reads. Built on viem.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MemesPool/sdk"
+  },
+  "homepage": "https://memespool.xyz",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "gen:abis": "node scripts/gen-abis.mjs",
+    "check:dashes": "bash scripts/check-dashes.sh",
+    "example:open-pool": "npm run --silent build && node dist/examples/open-pool.js",
+    "example:manage-position": "npm run --silent build && node dist/examples/manage-position.js",
+    "example:list-pools": "npm run --silent build && node dist/examples/list-pools.js"
+  },
+  "peerDependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.0",
+    "viem": "^2.21.0",
+    "vitest": "^3.2.0"
+  }
+}
