@@ -3,7 +3,10 @@ import {
   DEFAULT_FEE_GRID,
   SdkError,
   assertFeeOnGrid,
+  feeForTickSpacing,
   feeGrid,
+  feeTiers,
+  isTickSpacingForFee,
   feeToPercent,
   isFeeOnGrid,
   percentToFee,
@@ -70,5 +73,29 @@ describe("fee grid", () => {
     expect(percentToFee("3")).toBe(30000);
     expect(() => percentToFee("abc")).toThrow(SdkError);
     expect(DEFAULT_FEE_GRID.feeStep).toBe(1000);
+  });
+});
+
+describe("fee tiers", () => {
+  it("pairs every fee with its tick spacing and percent label", () => {
+    const tiers = feeTiers();
+    expect(tiers).toHaveLength(28);
+    expect(tiers[0]).toEqual({ fee: 3000, tickSpacing: 60, percent: "0.3" });
+    expect(tiers[7]).toEqual({ fee: 10000, tickSpacing: 200, percent: "1" });
+    expect(tiers[27]).toEqual({ fee: 30000, tickSpacing: 600, percent: "3" });
+    for (const t of tiers) expect(t.tickSpacing).toBe(t.fee / 50);
+  });
+
+  it("checks the tick spacing the hook requires", () => {
+    expect(isTickSpacingForFee(3000, 60)).toBe(true);
+    expect(isTickSpacingForFee(3000, 200)).toBe(false);
+    expect(isTickSpacingForFee(3025, 60)).toBe(false);
+    expect(isTickSpacingForFee(3000.5, 60)).toBe(false);
+  });
+
+  it("maps a tick spacing back to its fee", () => {
+    expect(feeForTickSpacing(200)).toBe(10000);
+    expect(feeForTickSpacing(61)).toBeUndefined();
+    expect(feeForTickSpacing(600, { minFee: 3000, maxFee: 6000, feeStep: 1000 })).toBeUndefined();
   });
 });

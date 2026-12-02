@@ -68,3 +68,27 @@ export function percentToFee(percent: string | number): number {
   const [w = "0", f = ""] = s.split(".");
   return Number(w) * 10_000 + Number(f.padEnd(4, "0"));
 }
+
+export interface FeeTier {
+  /** Fee in hundredths of a basis point. */
+  fee: number;
+  /** Tick spacing the hook enforces for this fee. */
+  tickSpacing: number;
+  /** Fee as a percent string, "0.3" for 3000. */
+  percent: string;
+}
+
+/** Every tier on the grid with its tick spacing and percent label, ascending. */
+export function feeTiers(grid: FeeGrid = DEFAULT_FEE_GRID): FeeTier[] {
+  return feeGrid(grid).map((fee) => ({ fee, tickSpacing: tickSpacingForFee(fee), percent: feeToPercent(fee) }));
+}
+
+/** True when the tick spacing is the one the hook requires for the fee (fee / 50, exact). */
+export function isTickSpacingForFee(feePips: number, tickSpacing: number): boolean {
+  return Number.isInteger(feePips) && feePips % TICK_SPACING_DIVISOR === 0 && feePips / TICK_SPACING_DIVISOR === tickSpacing;
+}
+
+/** Fee whose required tick spacing is the given one, or undefined if no tier on the grid uses it. */
+export function feeForTickSpacing(tickSpacing: number, grid: FeeGrid = DEFAULT_FEE_GRID): number | undefined {
+  return feeGrid(grid).find((fee) => tickSpacingForFee(fee) === tickSpacing);
+}
