@@ -1,6 +1,6 @@
 import type { Address } from "viem";
 
-/** Memes Pool contracts, deployed on Elysium mainnet (chain id 99901). Unaudited. */
+/** Memes Pool contracts, deployed on Elysium mainnet (chain id 99901). Internal review only, no third-party audit yet. */
 export const memesPool = {
   feeTierHook: "0x24DB6c3058E518Df626d07A79d7707Cbd804e000",
   launchStageVerifier: "0xaB249c3bf80027139f5318350E9bC6d33f12D7f3",

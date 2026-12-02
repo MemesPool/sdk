@@ -9,3 +9,4 @@ export * from "./price.js";
 export * from "./liquidity.js";
 export * from "./position.js";
 export * from "./read.js";
+export * from "./deployments.js";
