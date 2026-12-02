@@ -26,7 +26,7 @@
 
 ---
 
-> **Version 0.1.0, unaudited, not published to npm.** This library builds calldata. It holds no keys and sends nothing. The contracts it targets are unaudited too. Check every transaction before you sign it.
+> **Version 0.1.0, not published to npm, not audited.** This library builds calldata. It holds no keys and sends nothing. The contracts it targets have an [internal security review](https://github.com/MemesPool/audits) and no third-party audit yet. Check every transaction before you sign it.
 
 ## What is in it
 
@@ -34,8 +34,9 @@
 | --- | --- |
 | Chain | `elysium` viem chain, chain id 99901, HYPE as gas, explorer links |
 | Addresses | Deployed `FeeTierHook` and `LaunchStageVerifier`, the Uniswap v4 stack, KNTQ, MONTRA |
+| Deployment | `elysiumDeployment`: chain id 99901, deploy date and block, contract addresses with Sourcify and explorer links |
 | ABIs | `FeeTierHook` and `LaunchStageVerifier` generated from the Foundry build, minimal PositionManager, StateView, Permit2 and ERC-20 |
-| Fees | The 28 tier grid, validation, `tickSpacing = fee / 50`, percent conversion |
+| Fees | The 28 tier grid (3000 to 30000 pips, step 1000), validation, `tickSpacing = fee / 50`, `feeTiers()`, percent conversion |
 | Pool keys | `buildPoolKey` with currency sorting, `getPoolId` |
 | Ticks and price | v4 tick math, usable ticks, full range, `sqrtPriceX96` from a human price |
 | Liquidity | Amounts to liquidity and back, rounding that matches v4, slippage helpers |
@@ -101,6 +102,20 @@ getPoolId(key);                                   // keccak256(abi.encode(key))
 
 Fees are in hundredths of a basis point: 3000 is 0.3%, 30000 is 3%. `buildPoolKey` throws `SdkError` for a fee outside the grid, a dynamic fee, or the same currency twice. Pass `{ grid: null }` to read pools that were opened under an older grid.
 
+## Deployment
+
+```ts
+import { elysiumDeployment, feeTiers } from "@memespool/sdk";
+
+elysiumDeployment.chainId;                              // 99901
+elysiumDeployment.contracts.feeTierHook.address;        // 0x24DB6c3058E518Df626d07A79d7707Cbd804e000
+elysiumDeployment.contracts.feeTierHook.sourcify;       // https://repo.sourcify.dev/99901/0x24DB...
+elysiumDeployment.uniswapV4.positionManager;            // PositionManager used for every pool action
+feeTiers()[0];                                          // { fee: 3000, tickSpacing: 60, percent: "0.3" }
+```
+
+Both contracts are verified on Sourcify. `PoolRepricer` is not deployed.
+
 ## Manage a position
 
 ```ts
@@ -136,7 +151,8 @@ Reads take any object with a viem `readContract`, so a `PublicClient` works and 
 | `chain` | `elysium`, `ELYSIUM_CHAIN_ID`, `ELYSIUM_RPC_URL`, `ELYSIUM_EXPLORER_URL`, `explorerAddressUrl`, `explorerTxUrl` |
 | `addresses` | `memesPool`, `infrastructure`, `launchpad`, `pairAssets`, `NATIVE_HYPE`, `KNTQ`, `MONTRA` |
 | `abis` | `feeTierHookAbi`, `launchStageVerifierAbi`, `positionManagerAbi`, `stateViewAbi`, `permit2Abi`, `erc20Abi` |
-| `fees` | `feeGrid`, `isFeeOnGrid`, `assertFeeOnGrid`, `tickSpacingForFee`, `feeToPercent`, `percentToFee`, `DEFAULT_FEE_GRID` |
+| `deployments` | `elysiumDeployment`, `deployments`, `getDeployment`, `sourcifyUrl`, `sourcifyApiUrl`, `SOURCIFY_REPO_URL` |
+| `fees` | `feeGrid`, `feeTiers`, `isFeeOnGrid`, `assertFeeOnGrid`, `tickSpacingForFee`, `isTickSpacingForFee`, `feeForTickSpacing`, `feeToPercent`, `percentToFee`, `DEFAULT_FEE_GRID` |
 | `poolKey` | `buildPoolKey`, `sortCurrencies`, `encodePoolKey`, `getPoolId` |
 | `ticks` | `getSqrtPriceAtTick`, `getTickAtSqrtPrice`, `minUsableTick`, `maxUsableTick`, `fullRangeTicks`, `floorTick`, `ceilTick` |
 | `price` | `priceToSqrtPriceX96`, `sqrtPriceX96ToPrice`, `sqrtPriceForOpen` |

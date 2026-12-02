@@ -2,7 +2,7 @@
 
 ## Status
 
-This library is version 0.1.0, unaudited and not published to npm. It builds transaction calldata and reads public chain state. It holds no keys and sends nothing on its own. The Memes Pool contracts it talks to are also unaudited.
+This library is version 0.1.0, not audited and not published to npm. It builds transaction calldata and reads public chain state. It holds no keys and sends nothing on its own. The Memes Pool contracts it talks to have an [internal security review](https://github.com/MemesPool/audits) and no third-party audit yet.
 
 ## What to report
 

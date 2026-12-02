@@ -4,6 +4,18 @@ All notable changes are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- `elysiumDeployment`, `deployments` and `getDeployment`: the Elysium deployment (chain id 99901, deploy date and block, hook and verifier, PoolManager and PositionManager) as typed constants.
+- `sourcifyUrl` and `sourcifyApiUrl` for the verified contracts.
+- Fee tier helpers `feeTiers`, `isTickSpacingForFee` and `feeForTickSpacing`.
+
+### Changed
+
+- Documentation links the internal security review in MemesPool/audits and says there is no third-party audit yet.
+
 ## [0.1.0] - 2026-12-01
 
 First version. Not published to npm.
